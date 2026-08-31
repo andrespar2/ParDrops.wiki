@@ -15,4 +15,4 @@ La app permitirá acceder a una plataforma de comercio digital por la cual se po
 |-------------|------------|---------|------------|
 | Jorge Pardo | 2220241051 | Back-end developer | XXXXXX |
 | Iván Castillo | 2220241087 | Front-end developer | XXXXXX |
-| Cristian Cardona | XXXXXX | XXXXXX | XXXXXX |
+| Cristian Cardona | 2220231001 | XXXXXX | XXXXXX |
