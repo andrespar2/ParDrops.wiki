@@ -1,55 +1,41 @@
-## 1. Lenguajes de Programación
+# 1. Lenguajes de Programación
 
-- **XXXXXX**
-  - **Descripción:** Lenguaje de programación o marcado que será utilizado para desarrollar y estructurar diferentes partes de la plataforma.
-  - **Justificación:** Se seleccionará de acuerdo con las necesidades del proyecto, las características de la plataforma y los conocimientos del equipo de desarrollo.
+- **HTML5**
+  - **Descripción:** Lenguaje de marcado utilizado para estructurar las páginas y los diferentes elementos de la interfaz de ParDrops, como productos, carrito, pedidos y formularios.
+  - **Justificación:** Es sencillo de aprender, ampliamente utilizado en desarrollo web y permite crear una estructura clara para la plataforma.
 
-- **XXXXXX**
-  - **Descripción:** Lenguaje utilizado para definir y gestionar diferentes aspectos relacionados con la interfaz, la lógica o el funcionamiento de la aplicación.
-  - **Justificación:** Su selección dependerá de los requerimientos técnicos y funcionales definidos para ParDrops.
+- **CSS3**
+  - **Descripción:** Lenguaje utilizado para definir la apariencia visual de la plataforma, incluyendo colores, tamaños, distribución, botones y diseño adaptable a diferentes dispositivos.
+  - **Justificación:** Permite crear una interfaz moderna y organizada sin necesidad de utilizar herramientas complejas.
 
-- **XXXXXX**
-  - **Descripción:** Lenguaje destinado a implementar funcionalidades específicas dentro de la plataforma.
-  - **Justificación:** Será seleccionado teniendo en cuenta la compatibilidad con las demás tecnologías y las necesidades de desarrollo del proyecto.
+- **JavaScript**
+  - **Descripción:** Lenguaje de programación utilizado para implementar la interacción y lógica de la interfaz, como la gestión del carrito, validación de formularios y comunicación con el servidor.
+  - **Justificación:** Es uno de los lenguajes principales del desarrollo web y permite utilizar el mismo lenguaje tanto en el frontend como en el backend mediante Node.js, facilitando el aprendizaje del equipo.
 
-## 2. Frameworks y Librerías
+---
 
-- **XXXXXX**
-  - **Descripción:** Framework o librería que será utilizado para facilitar el desarrollo de la interfaz y las funcionalidades de la plataforma.
-  - **Justificación:** Se seleccionará considerando la experiencia del equipo, la facilidad de desarrollo, el rendimiento y las necesidades de ParDrops.
+# 2. Frameworks y Librerías
 
-- **XXXXXX**
-  - **Descripción:** Framework o librería destinado a complementar el desarrollo de la aplicación y facilitar la implementación de determinadas funcionalidades.
-  - **Justificación:** Su elección dependerá de las tecnologías principales seleccionadas y de los requerimientos establecidos para el proyecto.
+- **Bootstrap**
+  - **Descripción:** Framework CSS utilizado para facilitar la creación de interfaces web responsivas, incluyendo botones, formularios, tarjetas, menús y otros componentes visuales.
+  - **Justificación:** Es fácil de aprender y permite desarrollar rápidamente una interfaz organizada y adaptable a computadores, tablets y dispositivos móviles.
 
-## 3. Plataforma y Backend
+- **Express.js**
+  - **Descripción:** Framework para Node.js utilizado para desarrollar las rutas, servicios y funcionalidades del servidor de ParDrops.
+  - **Justificación:** Tiene una estructura sencilla y permite crear un backend web de manera rápida utilizando JavaScript, reduciendo la cantidad de tecnologías diferentes que debe aprender el equipo.
 
-- **XXXXXX**
-  - **Descripción:** Tecnología, framework o entorno que será utilizado para desarrollar la lógica del servidor y gestionar las operaciones internas de ParDrops.
-  - **Justificación:** Se seleccionará de acuerdo con los requerimientos del sistema, la arquitectura definida y las necesidades de procesamiento de la plataforma.
+---
 
-- **XXXXXX**
-  - **Descripción:** Plataforma o servicio donde será alojado y ejecutado el sistema.
-  - **Justificación:** Se determinará teniendo en cuenta factores como disponibilidad, rendimiento, escalabilidad, seguridad y costos.
+# 3. Plataforma y Backend
 
-- **XXXXXX**
-  - **Descripción:** Sistema gestor de bases de datos que será utilizado para almacenar y administrar la información de la plataforma.
-  - **Justificación:** Se seleccionará según el tipo y volumen de información que manejará ParDrops, así como los requerimientos de seguridad, rendimiento y disponibilidad.
+- **Node.js**
+  - **Descripción:** Entorno de ejecución que permitirá ejecutar JavaScript en el servidor y desarrollar la lógica backend de ParDrops.
+  - **Justificación:** Permite utilizar JavaScript tanto en el frontend como en el backend, facilitando el desarrollo y reduciendo la curva de aprendizaje del equipo.
 
-## 4. Herramientas de Desarrollo
+- **Render**
+  - **Descripción:** Plataforma de alojamiento que podrá utilizarse para publicar y ejecutar el backend y los servicios web de ParDrops.
+  - **Justificación:** Cuenta con una configuración relativamente sencilla para proyectos web y permite realizar despliegues sin tener que administrar directamente un servidor físico.
 
-- **Git + GitHub**
-  - **Descripción:** Sistema de control de versiones y plataforma para alojar el código fuente del proyecto.
-  - **Justificación:** Permitirá llevar un historial de cambios, facilitar el trabajo colaborativo y mantener organizado el desarrollo de ParDrops.
-
-- **XXXXXX**
-  - **Descripción:** Herramienta destinada a realizar pruebas, depuración o validación de diferentes componentes de la aplicación.
-  - **Justificación:** Se seleccionará de acuerdo con las tecnologías utilizadas y las necesidades de prueba del proyecto.
-
-- **XXXXXX**
-  - **Descripción:** Editor de código o entorno de desarrollo utilizado para escribir, organizar y mantener el código de la aplicación.
-  - **Justificación:** Se elegirá teniendo en cuenta las necesidades del equipo, las tecnologías utilizadas y las herramientas disponibles.
-
-- **XXXXXX**
-  - **Descripción:** Herramienta complementaria que podrá ser utilizada durante el proceso de diseño, desarrollo, documentación o gestión del proyecto.
-  - **Justificación:** Su incorporación dependerá de las necesidades que surjan durante el desarrollo de ParDrops.
+- **MySQL**
+  - **Descripción:** Sistema gestor de bases de datos relacional utilizado para almacenar y administrar la información de usuarios, productos, carritos, pedidos, detalles de pedidos y notificaciones.
+  - **Justificación:** Es ampliamente utilizado, fácil de encontrar documentación y adecuado para manejar las relaciones entre las diferentes entidades de ParDrops.
