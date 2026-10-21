@@ -15,6 +15,7 @@
 - [Diagrama de Clases](https://github.com/andrespar2/ParDrops/wiki/Diagrama-Clases)
 - [Diagrama de Secuencias](https://github.com/andrespar2/ParDrops/wiki/Diagrama-Secuencias)
 - [User Flow](https://github.com/andrespar2/ParDrops/wiki/User-Flow)
+- [Diagrama E-R](https://github.com/andrespar2/ParDrops/wiki/Diagrama-E%E2%80%90R)
 
 ### Diseño
 - [MockUps](https://github.com/andrespar2/ParDrops/wiki/MockUps)
