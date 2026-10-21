@@ -1,1 +1,1 @@
-<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/585340d1-ec5d-4101-8bbf-3c9af8179659" />
+<img width="724" height="2172" alt="Guía visual e-commerce minimalista ParDrops" src="https://github.com/user-attachments/assets/5f9b500b-2aff-4940-9a17-28b95ee220ad" />
