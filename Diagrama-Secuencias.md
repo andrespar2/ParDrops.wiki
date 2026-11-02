@@ -16,7 +16,7 @@ sequenceDiagram
     participant P as API Productos
     participant CA as API Carrito
     participant PE as API Pedidos
-    participant DB as Base de Datos H2
+    participant DB as Base de Datos PostgreSQL (Neon)
 
     Note over V,DB: FLUJO 1 - REGISTRO COMO VENDEDOR
 

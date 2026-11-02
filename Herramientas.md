@@ -17,8 +17,8 @@
   - **Justificación:** Es el lenguaje de Spring Boot y ofrece robustez, tipado y un ecosistema maduro para construir la API REST.
 
 - **SQL**
-  - **Descripción:** Se usa para consultar y ajustar el esquema de la base de datos H2, incluida la migración de los estados de los pedidos y la revisión de datos desde la consola.
-  - **Justificación:** Permite corregir cambios de esquema que la actualización automática de JPA no cubre.
+  - **Descripción:** Se usa para consultar y ajustar el esquema de la base de datos, tanto en PostgreSQL 18 (Neon, producción) como en H2 (desarrollo local), incluida la revisión de datos y la migración entre ambos motores.
+  - **Justificación:** Permite corregir cambios de esquema que la actualización automática de JPA no cubre y verificar la integridad de los datos migrados.
 
 ---
 
@@ -28,9 +28,9 @@
   - **Descripción:** Framework del frontend. Se usan componentes standalone, signals, rutas, formularios reactivos, HttpClient, guards e interceptores para construir la tienda.
   - **Justificación:** Organiza la interfaz en componentes reutilizables y cubre las necesidades de navegación, formularios, estado y comunicación con la API.
 
-- **Angular SSR + Express.js**
-  - **Descripción:** Angular SSR renderiza la aplicación en el servidor y Express sirve los archivos estáticos y atiende las solicitudes de renderizado.
-  - **Justificación:** Mejora la carga inicial y permite ejecutar el frontend sobre Node.js.
+- **Angular Router + renderizado en cliente**
+  - **Descripción:** Todas las rutas se renderizan en el navegador (SPA) y el router resuelve la navegación. El repositorio conserva la configuración SSR con Express como build alternativo, pero no se usa en producción: el frontend se publica como sitio estático en Cloudflare Pages.
+  - **Justificación:** La aplicación depende de una API externa y de la sesión guardada en el navegador, así que el renderizado en cliente evita inconsistencias de hidratación y simplifica el despliegue.
 
 - **RxJS**
   - **Descripción:** Se usa para gestionar peticiones HTTP y flujos de datos en los servicios de Angular.
@@ -45,8 +45,12 @@
   - **Justificación:** Protege las rutas y operaciones sensibles de la plataforma.
 
 - **Spring Data JPA + Hibernate**
-  - **Descripción:** Se usan para mapear las entidades y acceder a la base de datos H2 mediante repositorios.
+  - **Descripción:** Se usan para mapear las entidades y acceder a la base de datos mediante repositorios: PostgreSQL 18 en producción y H2 en desarrollo local.
   - **Justificación:** Simplifican las consultas y mantienen el modelo de datos alineado con las entidades del dominio.
+
+- **PostgreSQL JDBC Driver**
+  - **Descripción:** Driver que conecta el backend con Neon PostgreSQL en producción, con TLS obligatorio (`sslmode=require`).
+  - **Justificación:** Es el conector oficial de PostgreSQL para Java y el que usa HikariCP en el perfil `prod`.
 
 - **JJWT**
   - **Descripción:** Librería usada para crear, firmar y validar los tokens JWT de las sesiones.
@@ -84,8 +88,8 @@
   - **Descripción:** Entorno de ejecución y compilación del backend. Se puede usar el JDK portátil incluido en `.tools/jdk25` o el instalado en el sistema.
   - **Justificación:** Spring Boot 4 y el código del backend requieren Java 25.
 
-- **Node.js 20+**
-  - **Descripción:** Entorno necesario para ejecutar Angular, instalar dependencias y servir el frontend con SSR.
+- **Node.js 22+**
+  - **Descripción:** Entorno necesario para ejecutar Angular, instalar dependencias y compilar el frontend. En local se usa Node.js 24 y en el pipeline Node.js 22.
   - **Justificación:** Angular CLI y npm funcionan sobre Node.js.
 
 - **npm 11**
@@ -100,16 +104,48 @@
   - **Descripción:** Se usa para compilar, probar y ejecutar el backend Spring Boot sin depender de una instalación global de Maven.
   - **Justificación:** Garantiza que todos usen la misma versión de Maven y simplifica el arranque.
 
-- **H2 Database**
-  - **Descripción:** Base de datos relacional en modo archivo que almacena usuarios, productos, pedidos y reseñas. Incluye una consola web para inspeccionar los datos.
-  - **Justificación:** No requiere instalar un servidor de base de datos y conserva la información entre reinicios.
+- **H2 Database (desarrollo local)**
+  - **Descripción:** Base de datos relacional en modo archivo que se usa solo en local, con una consola web para inspeccionar los datos. En producción no se utiliza.
+  - **Justificación:** No requiere instalar un servidor de base de datos y conserva la información entre reinicios mientras se desarrolla.
+
+- **PostgreSQL 18 en Neon (producción)**
+  - **Descripción:** Base de datos gestionada del entorno de producción, en la rama `production` del proyecto de Neon, con TLS y copias de seguridad por historial de rama.
+  - **Justificación:** Ofrece persistencia real, conexiones concurrentes y recuperación ante fallos, algo que un archivo local no puede garantizar.
 
 - **Tomcat embebido**
-  - **Descripción:** Servidor HTTP incluido en Spring Boot que ejecuta la API en el puerto 8080.
-  - **Justificación:** Permite arrancar el backend como una aplicación autónoma.
+  - **Descripción:** Servidor HTTP incluido en Spring Boot que ejecuta la API. Escucha en el puerto 8080 en local y en el puerto que asigna Render mediante la variable `PORT` (10000 en producción).
+  - **Justificación:** Permite arrancar el backend como una aplicación autónoma y adaptarse al puerto que exige la plataforma.
+
+- **Spring Boot Actuator**
+  - **Descripción:** Expone `/actuator/health` y `/actuator/info`, usados por Render para comprobar que el servicio está vivo antes y después de cada despliegue.
+  - **Justificación:** Permite que la plataforma reinicie o descarte una instancia que no arranca correctamente.
+
+- **Docker**
+  - **Descripción:** La imagen del backend se construye con un Dockerfile multi-stage (Maven 3.9 + Eclipse Temurin 25) que ejecuta la aplicación con un usuario sin privilegios.
+  - **Justificación:** Garantiza que producción use exactamente el JDK y las dependencias previstas, sin depender del entorno de la plataforma.
+
+- **Render**
+  - **Descripción:** Plataforma que ejecuta el backend en un servicio web Docker con el plan gratuito y un health check sobre `/actuator/health`.
+  - **Justificación:** Despliega el contenedor desde el repositorio y ofrece HTTPS y dominio público sin configuración adicional.
+
+- **Cloudflare Pages**
+  - **Descripción:** Aloja el frontend Angular compilado como sitio estático, con CDN, HTTPS automático, rutas SPA y dominio personalizado.
+  - **Justificación:** Es gratuito, no exige servidor para una SPA y sirve los assets desde la red de Cloudflare.
+
+- **Wrangler**
+  - **Descripción:** CLI oficial de Cloudflare con la que el pipeline publica el build del frontend en el proyecto de Pages.
+  - **Justificación:** Permite desplegar desde GitHub Actions sin depender de integraciones manuales del panel.
+
+- **Neon CLI (`neonctl`)**
+  - **Descripción:** Se usa para consultar proyectos, ramas y cadenas de conexión de Neon desde la terminal.
+  - **Justificación:** Facilita comprobar el estado de la base de datos y obtener credenciales de conexión sin entrar al panel.
+
+- **GitHub Actions**
+  - **Descripción:** Ejecuta CI (compilación y pruebas de backend y frontend) y el despliegue automático a Render y Cloudflare Pages en cada push a `main`.
+  - **Justificación:** Evita publicar versiones rotas y elimina los despliegues manuales.
 
 - **Git + GitHub**
-  - **Descripción:** Se usan para el control de versiones, la colaboración y la publicación del repositorio y la wiki.
+  - **Descripción:** Se usan para el control de versiones, la colaboración, la gestión de Issues y Projects y la publicación del repositorio y la wiki.
   - **Justificación:** Facilitan el seguimiento de cambios y el trabajo conjunto.
 
 - **Visual Studio Code**
