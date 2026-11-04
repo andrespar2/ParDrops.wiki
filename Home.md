@@ -8,7 +8,7 @@ El presente proyecto es una aplicación web de comercio electrónico. La aplicac
 
 La app permitirá acceder a una plataforma de comercio digital por la cual se podrá explorar productos, consultar su información, gestionar compras y confirmar pedidos con seguimiento de estado, con panel propio para vendedores y administración.
 
-La versión desplegada está disponible en **https://pardrops.qd.je**, con el frontend en Cloudflare Pages, la API en Render y la base de datos en Neon PostgreSQL.
+La versión desplegada está disponible en **https://pardrops.qd.je**, con el frontend en Cloudflare Pages, la API en Render, la base de datos en Neon PostgreSQL, los pagos con Wompi y el correo transaccional con Brevo.
 
 ## Grupo de trabajo
 

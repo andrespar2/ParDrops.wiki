@@ -41,7 +41,7 @@
   - **Justificación:** Reduce la configuración necesaria y permite concentrar el desarrollo en la lógica de la tienda.
 
 - **Spring Security**
-  - **Descripción:** Se usa para autenticar con JWT, cifrar contraseñas y restringir el acceso según el rol de cliente o administrador.
+  - **Descripción:** Se usa para autenticar con JWT, cifrar contraseñas y restringir el acceso según el rol de cliente, vendedor o administrador.
   - **Justificación:** Protege las rutas y operaciones sensibles de la plataforma.
 
 - **Spring Data JPA + Hibernate**
@@ -65,12 +65,16 @@
   - **Justificación:** Evita datos inválidos y centraliza las reglas de validación.
 
 - **JUnit 5 + Mockito**
-  - **Descripción:** Se usan para las pruebas unitarias del backend, incluyendo pedidos, reseñas y transiciones de estado.
-  - **Justificación:** Permiten comprobar la lógica del negocio sin depender de la base de datos.
+  - **Descripción:** Se usan para las pruebas unitarias y de integración del backend: pedidos, reseñas, transiciones de estado, checkout con Wompi, webhook, saldos y correos.
+  - **Justificación:** Permiten comprobar la lógica del negocio sin depender de la base de datos ni de servicios externos reales.
 
 - **Vitest + jsdom**
   - **Descripción:** Se usan para las pruebas unitarias del frontend en un entorno de navegador simulado.
   - **Justificación:** Permiten validar servicios, modelos y componentes sin abrir un navegador real.
+
+- **Playwright**
+  - **Descripción:** Se usa para verificar la interfaz en un navegador real: checkout, widget de Wompi, pantallas de compra realizada, pendiente y rechazada, además de capturas de evidencia.
+  - **Justificación:** Permite comprobar el flujo completo tal como lo ve el comprador y detectar problemas de integración que las pruebas unitarias no cubren.
 
 - **Prettier**
   - **Descripción:** Se usa para mantener un formato uniforme en los archivos TypeScript, HTML y SCSS.
@@ -125,12 +129,20 @@
   - **Justificación:** Garantiza que producción use exactamente el JDK y las dependencias previstas, sin depender del entorno de la plataforma.
 
 - **Render**
-  - **Descripción:** Plataforma que ejecuta el backend en un servicio web Docker con el plan gratuito y un health check sobre `/actuator/health`.
+  - **Descripción:** Plataforma que ejecuta el backend en un servicio web Docker con el plan gratuito y un health check sobre `/actuator/health`. El despliegue de producción se solicita desde GitHub Actions mediante la API de Render; la autodeploy del panel está desactivada.
   - **Justificación:** Despliega el contenedor desde el repositorio y ofrece HTTPS y dominio público sin configuración adicional.
 
 - **Cloudflare Pages**
-  - **Descripción:** Aloja el frontend Angular compilado como sitio estático, con CDN, HTTPS automático, rutas SPA y dominio personalizado.
+  - **Descripción:** Aloja el frontend Angular compilado como sitio estático en el proyecto `pardrops`, con CDN, HTTPS automático, rutas SPA y el dominio personalizado `https://pardrops.qd.je`.
   - **Justificación:** Es gratuito, no exige servidor para una SPA y sirve los assets desde la red de Cloudflare.
+
+- **Wompi (pasarela de pagos)**
+  - **Descripción:** Pasarela de pagos colombiana usada con Widget Checkout. El backend calcula la firma de integridad, crea el pedido pendiente, consulta la transacción con la llave privada y recibe los eventos `transaction.updated` en un webhook con validación SHA-256. Tiene ambientes separados de Sandbox y Producción.
+  - **Justificación:** Permite cobrar con tarjeta, Nequi, PSE y otros medios de forma segura, sin almacenar datos de tarjeta y con confirmación verificada en el servidor.
+
+- **Brevo (correo transaccional)**
+  - **Descripción:** Servicio de correo usado para enviar las confirmaciones de compra al comprador, a cada vendedor y a los administradores. Se usa la API HTTPS de Brevo y el remitente verificado `no-reply@pardrops.qd.je`.
+  - **Justificación:** Ofrece entrega fiable sin depender del SMTP bloqueado por la plataforma de despliegue y permite mantener plantillas y registros de envío.
 
 - **Wrangler**
   - **Descripción:** CLI oficial de Cloudflare con la que el pipeline publica el build del frontend en el proyecto de Pages.
@@ -141,8 +153,8 @@
   - **Justificación:** Facilita comprobar el estado de la base de datos y obtener credenciales de conexión sin entrar al panel.
 
 - **GitHub Actions**
-  - **Descripción:** Ejecuta CI (compilación y pruebas de backend y frontend) y el despliegue automático a Render y Cloudflare Pages en cada push a `main`.
-  - **Justificación:** Evita publicar versiones rotas y elimina los despliegues manuales.
+  - **Descripción:** Ejecuta CI (compilación y pruebas de backend y frontend) y el despliegue a Render y Cloudflare Pages en cada push a `main`. El backend se publica con la API de Render y el frontend con Wrangler.
+  - **Justificación:** Evita publicar versiones rotas y estandariza los despliegues.
 
 - **Git + GitHub**
   - **Descripción:** Se usan para el control de versiones, la colaboración, la gestión de Issues y Projects y la publicación del repositorio y la wiki.

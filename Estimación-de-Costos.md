@@ -18,6 +18,8 @@
 | Cloudflare Pages | $ 0 | Plan gratuito para el frontend estático, con CDN, HTTPS y dominio personalizado. |
 | Neon PostgreSQL | $ 0 | Plan gratuito: 512 MB de almacenamiento y una rama de producción con historial de restauración. |
 | GitHub Actions | $ 0 | Minutos gratuitos del plan gratuito para compilar, probar y desplegar en cada push. |
+| Brevo | $ 0 | Plan gratuito para el correo transaccional (límite diario de envíos) con remitente verificado. |
+| Wompi | Variable | Comisión por transacción según el plan del comercio; se descuenta del valor recaudado y no es un costo fijo mensual. |
 | DigitalPlat | $ 0 | Dominio `pardrops.qd.je` gratuito con delegación de nameservers. |
 | ChatGPT Plus | $ 63.500 COP / mes | Suscripción pagada (USD 20 / mes) usada como asistente de desarrollo con IA. |
 | GitHub (repositorio, Issues, Projects y wiki) | $ 0 | Plan gratuito: código, control de versiones, gestión de tareas y documentación. |
@@ -30,4 +32,4 @@
 | Wrangler + Neon CLI | $ 0 | CLIs oficiales de Cloudflare y Neon, gratuitas. |
 | H2 Database (desarrollo local) | $ 0 | Base de datos embebida que solo se usa en local; no se despliega. |
 
-**Total Infraestructura: $ 63.500 COP / mes** (ChatGPT Plus; el resto de las herramientas no genera costo)
+**Total Infraestructura: $ 63.500 COP / mes** (ChatGPT Plus; el resto de las herramientas no genera costo fijo mensual y la comisión de Wompi es variable por transacción)
